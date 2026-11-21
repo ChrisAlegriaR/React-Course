@@ -9,11 +9,39 @@ import { createContext } from 'react';
 const UserContext = createContext();
 
 // ~Proveer del contexto.
-// ~Para poder proveer del contexto a los componentes hijos, es necesario ya tener declarado y creado un contexto mediante la funcion createContext, por lo que una vez tenemos esto hecho podremos ahora proveer del contexto a los componentes hijos mediante un componente proveedor, el cual sera el encargado de envolver a los componentes hijos y proporcionarles acceso al contexto. Por lo que primeramente para esto deberemos declarar o tener un componente proveedor, el cual sera el encargado de envolver a los componentes hijos y proporcionarles acceso al contexto,
-export const UsuarioProvider = ({children}) => {
+// ~Para poder proveer del contexto a los componentes hijos, es necesario ya tener declarado y creado un contexto mediante la funcion createContext, por lo que una vez tenemos esto hecho podremos ahora proveer del contexto a los componentes hijos mediante un componente proveedor, el cual sera el encargado de envolver a los componentes hijos y proporcionarles acceso al contexto. Por lo que deberemos primeramente declarar un componente comun, en el cual lo convertiremos en un componente proveedor, por lo que para esto es necesa4rio integrarle a nuestro componente un parametro el cual sera el encargado de recibir a los componentes hijos, ademas este componente debera de rtetornar a nuestra constante de tipo createContext, e el cual se mandara llamar dentro del return como un componente proveedor y como etiqueta mediante <nombreContexto.Provider> y dentro de este componente proveedor se debera de colocar a los componentes hijos mediante {children} que recibimos de parametro, los cuales seran recibidos mediante el parametro declarado en nuestro componente proveedor. ademas de que dentro de la etiqueta de nuestro componente proveedor se debera de colocar un valor mediante el atributo value, el cual sera el encargado de proporcionar la informacion del contexto a los componentes hijos, por lo que este valor puede ser un objeto, un array, una funcion o cualquier otro tipo de dato que queramos compartir entre los componentes hijos. Por lo que mediante 'export const ejemploProvider = ({ children }) => { return ( <UserContext.Provider value={{ pais: 'Mexico', moneda: 'MXN' }}> {children} </UserContext.Provider> ) }' estamos creando un componente proveedor llamado ejemploProvider, el cual recibe a los componentes hijos mediante el parametro children y les proporciona acceso al contexto UserContext mediante el componente proveedor UserContext.Provider, el cual tiene un valor de tipo objeto con las propiedades pais y moneda, las cuales seran compartidas entre los componentes hijos que consuman este contexto.
+export const ejemploProvider = ({ children }) => {
     return (
-        <UserContext.Provider>
+        <UserContext.Provider value={{ pais: 'Mexico', moneda: 'MXN' }}>
             {children}
         </UserContext.Provider>
     )
 }
+
+const user = {
+    nombre: 'Juan',
+    tecnologia: 'React',
+    mail: 'juan@gmail.com'
+}
+
+
+const HomeComponent = () => {
+    return (
+        <div>HomeComponent</div>
+        <p>{}</p>
+    )
+}
+
+
+export const UsuarioProvider = ({ children }) => {
+    return (
+        <UserContext.Provider value={{ user, pais: 'Mexico', moneda: 'MXN' }}>
+            <HomeComponent />
+
+        </UserContext.Provider>
+    )
+}
+
+
+
+
