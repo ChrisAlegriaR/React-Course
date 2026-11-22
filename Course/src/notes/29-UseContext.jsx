@@ -18,6 +18,10 @@ export const ejemploProvider = ({ children }) => {
     )
 }
 
+// ~Uso del contexto en un componente hijo.
+// ~Para poder usar el contexto en un componente hijo, es necesario ya tener declarado y creado un contexto mediante la funcion createContext y haberlo provisto a los componentes hijos mediante un componente proveedor, por lo que una vez tenemos esto hecho podremos ahora usar el contexto en un componente hijo mediante el hook useContext, el cual nos permite acceder al contexto en un componente funcional. Por lo que para esto es necesario importar el hook useContext desde la libreria de React, ademas de importar el contexto que queremos usar, en este caso UserContext, el cual sera el encargado de proporcionarnos la informacion del contexto. Por lo que mediante 'const { pais, moneda } = useContext(UserContext);' estamos accediendo al contexto UserContext mediante el hook useContext y desestructurando las propiedades pais y moneda del objeto que contiene la informacion del contexto, las cuales seran compartidas entre los componentes hijos que consuman este contexto.
+
+
 const user = {
     nombre: 'Juan',
     tecnologia: 'React',
