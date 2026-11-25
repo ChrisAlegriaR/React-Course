@@ -3,12 +3,12 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom';
-import { Proveedor, UsuarioProvider } from './notes/29-UseContext';
+import { MainComponent } from './notes/29-UseContext';
 
 createRoot(document.getElementById('root')).render(
   <BrowserRouter>
     <StrictMode>
-      <UsuarioProvider />
+      <MainComponent />
     </StrictMode>,
   </BrowserRouter>
 );
