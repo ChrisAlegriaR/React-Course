@@ -7,7 +7,9 @@ export const WheatherApp = () => {
 
     const [ciudad, setCiudad] = useState('');
 
-    const [dataClima, setDataClima] = useState(null)
+    const [dataClima, setDataClima] = useState(null);
+
+    const difKelvin = 273.15;
     
     const handleCambioCiudad = (event) => {
         setCiudad(event.target.value);
@@ -37,6 +39,16 @@ export const WheatherApp = () => {
                 <input type="text" value={ciudad} onChange={handleCambioCiudad}/>
                 <button type="submit" >Buscar</button>
             </form>
+            {
+                dataClima && (
+                    <div>
+                        <h2>{dataClima.name }</h2>
+                        <p>Temperatura: {parseInt(dataClima?.main?.temp - difKelvin)}°C</p>
+                        <p>Condición Meteorologica: {dataClima?.weather[0].description}</p>
+                        <img src={`https://openweathermap.org/img/wn/${dataClima?.weather[0].icon}@2x.png`}/>
+                    </div>
+                )
+            }
         </div>
     )
 }
