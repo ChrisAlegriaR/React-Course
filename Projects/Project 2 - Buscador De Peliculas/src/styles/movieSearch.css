@@ -1,9 +1,10 @@
 /* Estilos generales */
 body {
+    color: white;
     font-family: Arial, sans-serif;
     margin: 0;
     padding: 0;
-    background-color: #f4f4f4;
+    background-color: #202020;
   }
   
   .container {
@@ -51,6 +52,7 @@ body {
   }
   
   .movie-card {
+    color: black;
     background-color: #fff;
     padding: 20px;
     border-radius: 4px;

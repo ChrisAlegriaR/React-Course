@@ -22,9 +22,9 @@ export const BuscadorPeliculas = () => {
         try{
             const response = await fetch(`${urlBase}?query=${busqueda}&api_key=${apiKey}`)
             const data = await response.json();
-            setPeliculas(data);
+            setPeliculas(data.results);
         } catch (error){
-            console.warn(error);
+            console.warn(`Ha ocurrido un error: ` + error);
         }
     }
 
@@ -35,9 +35,17 @@ export const BuscadorPeliculas = () => {
                 <input type="text" placeholder="Ingresa una pelicula" value={busqueda} onChange={handleInputChange}/>
                 <button type="submit" className="search-button">Buscar</button>
             </form>
-            {
-                
-            }
+            <div className="movie-list">
+                {
+                    peliculas.map((pelicula) => (
+                        <div key={pelicula.id} className="movie-card">
+                            <img src={`https://image.tmdb.org/t/p/w500${pelicula.poster_path}`} alt={pelicula.title} />
+                            <h2>{pelicula.title}</h2>
+                            <p>{pelicula.overview}</p>
+                        </div>
+                    ))
+                }
+            </div>
         </div>
     )
 }
