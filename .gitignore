@@ -22,3 +22,51 @@ Course/*.ntvs*
 Course/*.njsproj
 Course/*.sln
 Course/*.sw?
+Course/Projects/Project 1 - Aplicacion De Clima/node_modules
+Course/Projects/Project 2 - Buscador De Peliculas/node_modules
+
+# Logs
+Projects/Project 1 - Aplicacion De Clima/logs
+Projects/Project 1 - Aplicacion De Clima/*.log
+Projects/Project 1 - Aplicacion De Clima/npm-debug.log*
+Projects/Project 1 - Aplicacion De Clima/yarn-debug.log*
+Projects/Project 1 - Aplicacion De Clima/yarn-error.log*
+Projects/Project 1 - Aplicacion De Clima/pnpm-debug.log*
+Projects/Project 1 - Aplicacion De Clima/lerna-debug.log*
+Projects/Project 1 - Aplicacion De Clima/node_modules
+Projects/Project 1 - Aplicacion De Clima/dist
+Projects/Project 1 - Aplicacion De Clima/dist-ssr
+Projects/Project 1 - Aplicacion De Clima/*.local
+
+Projects/Project 2 - Buscador De Peliculas/logs
+Projects/Project 2 - Buscador De Peliculas/*.log
+Projects/Project 2 - Buscador De Peliculas/npm-debug.log*
+Projects/Project 2 - Buscador De Peliculas/yarn-debug.log*
+Projects/Project 2 - Buscador De Peliculas/yarn-error.log*
+Projects/Project 2 - Buscador De Peliculas/pnpm-debug.log*
+Projects/Project 2 - Buscador De Peliculas/lerna-debug.log*
+Projects/Project 2 - Buscador De Peliculas/node_modules
+Projects/Project 2 - Buscador De Peliculas/dist
+Projects/Project 2 - Buscador De Peliculas/dist-ssr
+Projects/Project 2 - Buscador De Peliculas/*.local
+
+# Editor directories and files
+Projects/Project 1 - Aplicacion De Clima/.vscode/*
+Projects/Project 1 - Aplicacion De Clima/!.vscode/extensions.json
+Projects/Project 1 - Aplicacion De Clima/.idea
+Projects/Project 1 - Aplicacion De Clima/.DS_Store
+Projects/Project 1 - Aplicacion De Clima/*.suo
+Projects/Project 1 - Aplicacion De Clima/*.ntvs*
+Projects/Project 1 - Aplicacion De Clima/*.njsproj
+Projects/Project 1 - Aplicacion De Clima/*.sln
+Projects/Project 1 - Aplicacion De Clima/*.sw?
+
+Projects/Project 2 - Buscador De Peliculas/.vscode/*
+Projects/Project 2 - Buscador De Peliculas/!.vscode/extensions.json
+Projects/Project 2 - Buscador De Peliculas/.idea
+Projects/Project 2 - Buscador De Peliculas/.DS_Store
+Projects/Project 2 - Buscador De Peliculas/*.suo
+Projects/Project 2 - Buscador De Peliculas/*.ntvs*
+Projects/Project 2 - Buscador De Peliculas/*.njsproj
+Projects/Project 2 - Buscador De Peliculas/*.sln
+Projects/Project 2 - Buscador De Peliculas/*.sw?
