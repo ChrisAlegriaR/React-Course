@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react"
+import { Card } from "../components/Card";
 
 export const ComprasPage = () => {
     const [productos, setProductos] = useState([]);
@@ -22,7 +23,9 @@ export const ComprasPage = () => {
         <>
             <h1>Compras</h1>
             <hr />
-            
+            {productos.map((producto) => {
+                return <Card imagen={producto.image} titulo={producto.title} descripcion={producto.description} precio={producto.price} key={producto.id}/>
+            })}
         </>
     )
 }
