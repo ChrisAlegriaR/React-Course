@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { ProductosContext } from "./productosContext";
+import { ProductosContext } from "./ProductosContext";
 
 export const ProductosProvider = ({ children }) => {
     const [productos, setProductos] = useState([]);
