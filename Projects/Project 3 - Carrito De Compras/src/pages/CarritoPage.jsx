@@ -4,13 +4,22 @@ import { CarritoContext } from "../context/CarritoContext"
 export const CarritoPage = () => {
     const { listaCompras, aregarCompra, aumentarCantidad, disminuirCantidad, eliminarCompra } = useContext(CarritoContext);
 
+    const calcularTotal = () => {
+        return listaCompras.reduce((total, item) => total + item.price * item.cantidad, 0).toFixed(2);
+    }
+
+    const handlerImprecion = () => {
+        if(listaCompras.length > 0) { 
+            print()
+        };
+
     return (
         <>
             <table className="table">
                 <thead>
                     <tr>
                         <th scope="col">Nombre</th>
-                        <th scope="col">Precio</th>
+                        <th scope="col">Precio Uni</th>
                         <th scope="col">Cantidad</th>
                         <th scope="col">Eliminar</th>
                     </tr>
@@ -20,18 +29,26 @@ export const CarritoPage = () => {
                         listaCompras.map((item) => (
                             <tr key={item.id}>
                                 <th>{item.title}</th>
-                                <td>{item.price}</td>
-                                <td>1</td>
+                                <td>${item.price}</td>
+                                <td>
+                                    <button className="btn btn-outline-primary" onClick={() => disminuirCantidad(item.id)}>-</button>
+                                    <button className="btn btn-primary">{item.cantidad}</button>
+                                    <button className="btn btn-outline-primary" onClick={() => aumentarCantidad(item.id)}>+</button>
+                                </td>
                                 <td>
                                     <button type="button" className="btn btn-danger" onClick={() => eliminarCompra(item.id)}>Eliminar</button>
                                 </td>
                             </tr>
                         ))
                     }
+                    <th>TOTAL:</th>
+                    <td></td>
+                    <td></td>
+                    <td>${calcularTotal()}</td>
                 </tbody>
             </table>
             <div className="d-grid gap-2">
-                <button className="btn btn-primary">Comprar</button>
+                <button className="btn btn-primary" onClick={handlerImprecion}>Comprar</button>
             </div>
         </>
     )
