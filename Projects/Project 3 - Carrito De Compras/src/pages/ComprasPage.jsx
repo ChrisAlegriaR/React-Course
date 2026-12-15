@@ -6,7 +6,7 @@ import { ProductosContext } from "../context/ProductosContext";
 export const ComprasPage = () => {
     const { productos } = useContext(ProductosContext);
 
-    const { listaCompras, agregarCompra, aumentarCantidad, disminuirCantidad, eliminarCompra } = useContext(CarritoContext);
+    const { agregarCompra, aumentarCantidad, disminuirCantidad, eliminarCompra } = useContext(CarritoContext);
 
     const handleAgregar = (compra) => {
         agregarCompra(compra);
@@ -14,14 +14,6 @@ export const ComprasPage = () => {
 
     const handleQuitar = (id) => {
         eliminarCompra(id);
-    } 
-
-    const handleAumentar = (id) => {
-
-    }
-
-    const handleDisminuir = (id) => {
-        
     }
     
     return (
@@ -29,7 +21,7 @@ export const ComprasPage = () => {
             <h1>Compras</h1>
             <hr />
             {productos.map((producto) => {
-                return <Card imagen={producto.image} titulo={producto.title} descripcion={producto.description} precio={producto.price} key={producto.id} handleAgregar={() => handleAgregar(producto)} handleQuitar={() => handleQuitar(producto.id)}/>
+                return <Card id={producto.id} imagen={producto.image} titulo={producto.title} descripcion={producto.description} precio={producto.price} key={producto.id} handleAgregar={() => handleAgregar(producto)} handleQuitar={() => handleQuitar(producto.id)}/>
             })}
         </>
     )

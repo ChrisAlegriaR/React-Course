@@ -1,7 +1,10 @@
-import { useState } from "react"
+import { useContext, useState } from "react"
 import '../styles/card.css'
+import { CarritoContext } from "../context/CarritoContext";
 
-export const Card = ({ imagen, titulo, descripcion, precio, handleAgregar, handleQuitar, handleAumentar, handleDisminuir}) => {
+export const Card = ({ id, imagen, titulo, descripcion, precio, handleAgregar, handleQuitar }) => {
+    const { listaCompras } = useContext(CarritoContext);
+
     const [added, setAdded] = useState(false);
 
     const clickAgregar = () => {
@@ -22,10 +25,15 @@ export const Card = ({ imagen, titulo, descripcion, precio, handleAgregar, handl
                 <p className="tarjeta-descripcion">{descripcion}</p>
                 <p className="tarjeta-precio">{precio}</p>
                 {
-                    added ?
-                        <button type="button" className="boton-quitar" onClick={clickQuitar}>Quitar del carrito</button>
-                        :
-                        <button type="button" className="boton-agregar" onClick={clickAgregar}>Agregar al carrito</button>
+                    listaCompras.some(item => item.id === id) ? (
+                        <button type="button" className="boton-quitar" onClick={clickQuitar}>
+                            Quitar del carrito
+                        </button>
+                    ) : (
+                        <button type="button" className="boton-agregar" onClick={clickAgregar}>
+                            Agregar al carrito
+                        </button>
+                    )
                 }
             </div>
         </div>

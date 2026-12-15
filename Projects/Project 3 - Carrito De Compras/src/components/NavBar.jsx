@@ -1,8 +1,12 @@
 import { Badge } from "@mui/material"
 import { ShoppingCart } from "@mui/icons-material"
 import { NavLink } from "react-router-dom"
+import { CarritoContext } from "../context/CarritoContext";
+import { useContext } from "react";
 
 export const NavBar = () => {
+    const { listaCompras} = useContext(CarritoContext);
+    
     return (
         <nav className="navbar md:navbar-expand bg-1">
             <div className="container-fluid">
@@ -22,7 +26,7 @@ export const NavBar = () => {
                             </li>
                         </ul>
                         <NavLink to='/carrito'>
-                            <Badge badgeContent={4} color="secondary">
+                            <Badge badgeContent={listaCompras.length} color="secondary">
                                 <ShoppingCart color="white" />
                             </Badge>
                         </NavLink>

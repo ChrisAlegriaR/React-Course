@@ -2,7 +2,7 @@ import { useContext } from "react"
 import { CarritoContext } from "../context/CarritoContext"
 
 export const CarritoPage = () => {
-    const { listaCompras, aregarCompra, aumentarCantidad, disminuirCantidad, eliminarCompra } = useContext(CarritoContext);
+    const { listaCompras, aumentarCantidad, disminuirCantidad, eliminarCompra } = useContext(CarritoContext);
 
     const calcularTotal = () => {
         return listaCompras.reduce((total, item) => total + item.price * item.cantidad, 0).toFixed(2);
@@ -11,7 +11,8 @@ export const CarritoPage = () => {
     const handlerImprecion = () => {
         if(listaCompras.length > 0) { 
             print()
-        };
+        }
+    }
 
     return (
         <>
